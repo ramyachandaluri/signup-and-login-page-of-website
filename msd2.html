@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamX - Signup & Login</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #0a0f1f, #121a2f);
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 0;
+    }
+
+    .form-container {
+        position: relative;
+        z-index: 1;
+        background: rgba(10, 15, 31, 0.95);
+        padding: 40px;
+        border-radius: 10px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(0,255,255,0.3);
+        border: 1px solid rgba(0,255,255,0.15);
+    }
+
+    .logo {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: cyan;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px cyan, 0 0 20px cyan;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #00ffff;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+        background: #1c2238;
+        color: white;
+    }
+
+    input::placeholder {
+        color: #aaa;
+    }
+
+    button {
+        background: linear-gradient(90deg, #00ffff, #0077ff);
+        color: white;
+        padding: 12px;
+        border: none;
+        width: 100%;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        box-shadow: 0 0 10px #00ffff, 0 0 20px #0077ff;
+    }
+
+    .link {
+        margin-top: 15px;
+        font-size: 0.9em;
+    }
+
+    .link a {
+        color: cyan;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .link a:hover {
+        text-decoration: underline;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<div class="form-container">
+
+    <div class="logo">Movies-For-U</div>
+
+    <!-- Signup Form -->
+    <form id="signupForm">
+        <h2>Sign Up</h2>
+        <input type="text" id="signupUsername" placeholder="Full Name" required>
+        <input type="email" id="signupEmail" placeholder="Email" required>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        <button type="submit">Create Account</button>
+        <p class="link">Already have an account? <a onclick="showLogin()">Login</a></p>
+    </form>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="hidden">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p class="link">New to StreamX? <a onclick="showSignup()">Sign Up</a></p>
+    </form>
+
+</div>
+
+<script>
+    const signupForm = document.getElementById("signupForm");
+    const loginForm = document.getElementById("loginForm");
+
+    function showLogin() {
+        signupForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+    }
+
+    function showSignup() {
+        loginForm.classList.add("hidden");
+        signupForm.classList.remove("hidden");
+    }
+
+    signupForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        let pass = document.getElementById("signupPassword").value;
+        let confirmPass = document.getElementById("confirmPassword").value;
+        if(pass !== confirmPass) {
+            alert("Passwords do not match!");
+        } else {
+            alert("Signup successful! Please login.");
+            showLogin();
+        }
+    });
+
+    loginForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        alert("Login successful! Redirecting to StreamX dashboard...");
+    });
+</script>
+
+</body>
+</html>
